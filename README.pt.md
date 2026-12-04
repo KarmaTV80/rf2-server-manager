@@ -32,15 +32,17 @@ O servidor dedicado e o SteamCMD não estão incluídos: o app pode baixá-los d
 
 Não há botões Salvar nos passos: cada alteração é salva sozinha no app, e ao reabrir você encontra tudo como estava. O servidor recebe tudo quando você pressiona **Iniciar servidor**; quem quiser os arquivos do servidor atualizados na hora usa **Escrever agora no servidor**, na barra inferior. A mesma barra diz o que falta no passo e leva ao anterior ou ao próximo. No menu à esquerda um selo verde com ✓ marca os passos completos, um laranja com ! os que têm algo faltando.
 
+São nove passos, em três grupos. **Uma única vez**: 1. Seu servidor e 2. Rede e portas. **Para cada evento**: 3. Carros e pistas, 4. Evento e corridas, 5. Sessões e clima, 6. Regras (com as escolhas rápidas Simples e Realistas) e 7. Extras, opcional. **Na pista**: 8. Resumo e início diz para cada passo se está em ordem ou o que falta, e dali você inicia o servidor, salva o evento ou o agenda no calendário; 9. Ao vivo tem os comandos com o servidor ligado. No topo do menu, Perfis e calendário recupera os eventos salvos.
+
 ## Atualizações
 
 Ao iniciar, o app verifica no GitHub se há uma versão nova. Se houver, no fim do menu à esquerda aparece o quadro **Atualizar agora**. O app a baixa, verifica a impressão SHA-256 e reabre sozinho; o servidor, se estiver ligado, continua ligado. Abaixo do número da versão, **Verificar atualizações** repete a verificação à mão. Se não for possível escrever na pasta do app (por exemplo dentro de Arquivos de Programas), baixe a versão nova na [página de versões](https://github.com/KarmaTV80/rf2-server-manager/releases).
 
 ## Conteúdos que você já tem no jogo
 
-Não é preciso baixá-los de novo nem copiá-los à mão. O app encontra sozinho a pasta do jogo, que você também pode escolher no passo 1. Preparar. No passo 3. Conteúdo clique em **Adicionar do jogo**, selecione carros e pistas e clique em **Copiar para o servidor**. O jogo é apenas lido.
+Não é preciso baixá-los de novo nem copiá-los à mão. O app encontra sozinho a pasta do jogo, que você também pode escolher no passo 1. Seu servidor. No passo 3. Carros e pistas clique em **Adicionar do jogo**, selecione carros e pistas e clique em **Copiar para o servidor**. O jogo é apenas lido.
 
-Na **Biblioteca** cada conteúdo mostra seu estado: *Pronto*, *A instalar* ou *Falta o pacote*, quando os amigos não podem baixá-lo. O botão da linha faz a coisa certa: instala, copia o pacote do jogo ou abre o Workshop na busca daquele conteúdo. Os carros e as pistas do evento são escolhidos no passo 4. Evento, com **Criar um novo evento**.
+Na **Biblioteca** cada conteúdo mostra seu estado: *Pronto*, *A instalar* ou *Falta o pacote*, quando os amigos não podem baixá-lo. O botão da linha faz a coisa certa: instala, copia o pacote do jogo ou abre o Workshop na busca daquele conteúdo. Os carros e as pistas do evento são escolhidos no passo 4. Evento e corridas, com **Criar um novo evento**.
 
 Os conteúdos instalados no jogo sem pacote `.rfcmp` (por exemplo comprados num site) aparecem no fim das listas: deles é copiada para o servidor a instalação, e só poderão entrar os pilotos que já os têm, na mesma versão.
 
@@ -56,18 +58,18 @@ No roteador, redirecione para o IP do PC:
 | 64297 | TCP | Download dos arquivos pelos clientes |
 | 64298 e 64299 | UDP | Steam: sem elas o servidor não aparece na lista do jogo |
 
-**Nunca abra as portas 5397 e 5398**: elas controlam o servidor e o jogo. Defina sempre uma senha de entrada e uma senha de admin diferentes entre si. O botão **Verificar rede e portas** no passo 10. Servidor ajuda você a verificar.
+**Nunca abra as portas 5397 e 5398**: elas controlam o servidor e o jogo. Defina sempre uma senha de entrada e uma senha de admin diferentes entre si. O botão **Verificar rede e portas** no passo 2. Rede e portas ajuda você a verificar.
 
 ## Antitrapaça
 
-No passo 9. Chat e ping o app pode sinalizar pilotos com voltas ou velocidades impossíveis e saltos de um ponto a outro da pista, comparando cada um com os outros da mesma classe. Não desconecta ninguém: avisa e escreve tudo no registro de suspeitos (`sospetti.log`), e depois quem administra o servidor decide. O servidor não vê dentro do PC dos pilotos, por isso encontra os efeitos das trapaças, não os programas.
+No passo 7. Extras o app pode sinalizar pilotos com voltas ou velocidades impossíveis e saltos de um ponto a outro da pista, comparando cada um com os outros da mesma classe. Não desconecta ninguém: avisa e escreve tudo no registro de suspeitos (`sospetti.log`), e depois quem administra o servidor decide. O servidor não vê dentro do PC dos pilotos, por isso encontra os efeitos das trapaças, não os programas.
 
 ## Onde ficam os dados
 
 - Configurações e registro: `%AppData%\RF2ServerManager`
 - Senhas: só nos arquivos de configuração do servidor, que as guarda em texto simples. Não vão para os perfis.
 
-Se algo der errado, envie o registro da pasta `logs`. O botão **Abrir pasta de registros** está no passo 1. Preparar.
+Se algo der errado, envie o registro da pasta `logs`. O botão **Abrir pasta de registros** está no passo 1. Seu servidor.
 
 ## Limites conhecidos
 

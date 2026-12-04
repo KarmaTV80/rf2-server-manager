@@ -32,15 +32,17 @@ The dedicated server and SteamCMD are not included: the app can download them fr
 
 There are no Save buttons in the steps: every change is saved in the app by itself, and when you reopen it you find everything as it was. The server gets everything when you press **Start server**; if you want the server files updated right away, use **Write to the server now** in the bar at the bottom. The same bar tells you what a step is missing and takes you to the previous or next one. In the menu on the left a green badge with ✓ marks complete steps, an orange one with ! marks those that are missing something.
 
+There are nine steps, in three groups. **Only once**: 1. Your server and 2. Network and ports. **For each event**: 3. Cars and tracks, 4. Event and races, 5. Sessions and weather, 6. Rules (with the quick choices Simple and Realistic) and 7. Extras, optional. **On track**: 8. Summary and start says for each step whether it is fine or what is missing, and from there you start the server, save the event or schedule it in the calendar; 9. Live has the controls while the server is on. At the top of the menu, Profiles and calendar recalls the saved events.
+
 ## Updates
 
 At start the app checks on GitHub whether a new version is available. If there is one, an **Update now** box appears at the bottom of the left menu. The app downloads it, checks its SHA-256 fingerprint and reopens by itself; a server that is on stays on. Below the version number, **Check for updates** checks again by hand. If the app's folder cannot be written to (for example inside Program Files), download the new version from the [releases page](https://github.com/KarmaTV80/rf2-server-manager/releases).
 
 ## Content you already have in the game
 
-You don't need to download it again or copy it by hand. The app finds the game folder by itself, and you can also choose it in step 1. Setup. In step 3. Content press **Add from game**, select cars and tracks and press **Copy to server**. The game is only read.
+You don't need to download it again or copy it by hand. The app finds the game folder by itself, and you can also choose it in step 1. Your server. In step 3. Cars and tracks press **Add from game**, select cars and tracks and press **Copy to server**. The game is only read.
 
-In **Library** each item shows its state: *Ready*, *To install* or *Package missing*, when friends cannot download it. The button on the row does the right thing: it installs, copies the package from the game, or opens the Workshop searching for that item. The event's cars and tracks are chosen in step 4. Event, with **Create a new event**.
+In **Library** each item shows its state: *Ready*, *To install* or *Package missing*, when friends cannot download it. The button on the row does the right thing: it installs, copies the package from the game, or opens the Workshop searching for that item. The event's cars and tracks are chosen in step 4. Event and races, with **Create a new event**.
 
 Content installed in the game without an `.rfcmp` package (for example bought from a website) appears at the bottom of the lists: its installation is copied to the server, and only drivers who already have it, in the same version, can join.
 
@@ -56,18 +58,18 @@ On the router, forward to the PC's IP:
 | 64297 | TCP | File downloads by clients |
 | 64298 and 64299 | UDP | Steam: without them the server doesn't appear in the game's list |
 
-**Never open ports 5397 and 5398**: they control the server and the game. Always set a join password and an admin password that differ from each other. The **Check network and ports** button in step 10. Server helps you check.
+**Never open ports 5397 and 5398**: they control the server and the game. Always set a join password and an admin password that differ from each other. The **Check network and ports** button in step 2. Network and ports helps you check.
 
 ## Anti-cheat
 
-In step 9. Chat and ping the app can report drivers with impossible laps or speeds and jumps from one point of the track to another, comparing each driver with the others in the same class. It disconnects nobody: it warns you and writes everything to the suspects log (`sospetti.log`), then whoever runs the server decides. The server cannot see inside the drivers' PCs, so it finds the effects of cheats, not the programs.
+In step 7. Extras the app can report drivers with impossible laps or speeds and jumps from one point of the track to another, comparing each driver with the others in the same class. It disconnects nobody: it warns you and writes everything to the suspects log (`sospetti.log`), then whoever runs the server decides. The server cannot see inside the drivers' PCs, so it finds the effects of cheats, not the programs.
 
 ## Where the data is
 
 - Settings and log: `%AppData%\RF2ServerManager`
 - Passwords: only in the server's configuration files, which store them in plain text. They don't go into the profiles.
 
-If something goes wrong, send the log from the `logs` folder. The **Open log folder** button is in step 1. Setup.
+If something goes wrong, send the log from the `logs` folder. The **Open log folder** button is in step 1. Your server.
 
 ## Known limits
 
