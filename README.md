@@ -17,16 +17,20 @@ At first start the app detects the Windows language: Italian, English, Spanish, 
 
 - Windows 10 or 11, 64-bit. .NET is already included in the exe.
 - Disk space for the server and the content.
-- Microsoft Edge WebView2 Runtime, only for the browser in the Workshop tab. Without it, you can paste the Workshop ID by hand.
+- Microsoft Edge WebView2 Runtime, only for the browser in the Workshop tab. Without it, you can paste the Workshop ID by hand. The setup installs it by itself if it is missing.
 
 The dedicated server and SteamCMD are not included: the app can download them from Valve and Steam with the setup wizard.
 
 ## First start
 
-1. Run `RF2ServerManager.exe`. No installation is needed.
+1. Download `RF2ServerManager-Setup-<version>.exe` and follow the setup: it installs the program for your user, without administrator rights, with an icon and an uninstaller. If you prefer not to install anything, download `RF2ServerManager.exe` and run it: it is the same program in a single file. If you already had the single file, at its first start the installed copy moves the old one to the Recycle Bin; settings, profiles and schedule stay.
 2. If Windows shows "Windows protected your PC", choose **More info** and then **Run anyway**. It appears because the exe has no digital signature.
 3. In the setup wizard choose the SteamCMD and server folders, or let the app download them.
 4. Start the server once: it creates its configuration files. If Windows asks for firewall permission, choose **Allow**.
+
+## Automatic saving and step-by-step guide
+
+There are no Save buttons in the steps: every change is saved in the app by itself, and when you reopen it you find everything as it was. The server gets everything when you press **Start server**; if you want the server files updated right away, use **Write to the server now** in the bar at the bottom. The same bar tells you what a step is missing and takes you to the previous or next one. In the menu on the left a green badge with ✓ marks complete steps, an orange one with ! marks those that are missing something.
 
 ## Updates
 
@@ -50,29 +54,9 @@ On the router, forward to the PC's IP:
 |---|---|---|
 | 54297 | TCP and UDP | Simulation |
 | 64297 | TCP | File downloads by clients |
-| 64299 | UDP | Steam: without it the server doesn't appear in the game's list |
+| 64298 and 64299 | UDP | Steam: without them the server doesn't appear in the game's list |
 
-UDP 64298 is not needed: the server never opens it (measured on the real server).
-
-**Never open ports 5397 and 5398**: they control the server and the game. Always set a join password and an admin password that differ from each other. The **Check network and ports** button in step 10. Server helps you check: it runs from your PC, so only a test from another connection confirms the ports are open.
-
-### CGNAT, double router and VPN
-
-If your provider uses CGNAT (one public IP shared by several customers), forwarding ports on the router does nothing: friends can't reach the server. From version 1.0.7 **Check network and ports** tells you when it finds a CGNAT address on the way to the internet. You can also compare the WAN IP shown on your router's page with the public IP shown by the app: if they differ, you are behind CGNAT or behind a second router. Then ask your provider for a public IP, or forward the ports on both routers. VPN setups (Hamachi, ZeroTier and similar) are not handled by the app.
-
-## Server on the same PC as the game
-
-A separate PC is the ideal setup, but many people have only one, and the app is designed for that case too:
-
-- The dedicated server is a separate program: the app installs it with SteamCMD in a folder of its own. The game also contains a dedicated server, but from version 1.0.11 the app refuses the game's folder, so it can't modify the game.
-- Game and server both use port 5397 for their web interface: before every start if the server is still on 5397 the app moves it to 5398, so they don't use the same port.
-- Starting the server while the game is loading slows both down: with **Start the game first** the app waits until the game is in the menu, then starts the server by itself.
-- For big events a separate PC is still better: the server doesn't take resources away from the game.
-
-## Packages and paid DLC
-
-- Friends download cars, tracks and events only from the server's `Packages` folder: every `.rfcmp` and `.rfmod` must be there, or they get an error when joining. The Library marks what is missing (*Package missing*) and can copy it from the game, and events created with the app put their `.rfmod` there by themselves.
-- Official paid DLC opens on the server only with `ServerUnlock.bin`, which the game creates in its `UserData` folder for the content you own. The app copies it into the server's `UserData` folder before installing content and before every start. If the server runs on another PC, copy that file by hand, and again after buying new DLC.
+**Never open ports 5397 and 5398**: they control the server and the game. Always set a join password and an admin password that differ from each other. The **Check network and ports** button in step 10. Server helps you check.
 
 ## Anti-cheat
 
@@ -83,9 +67,7 @@ In step 9. Chat and ping the app can report drivers with impossible laps or spee
 - Settings and log: `%AppData%\RF2ServerManager`
 - Passwords: only in the server's configuration files, which store them in plain text. They don't go into the profiles.
 
-## Reporting a problem
-
-Use **Report** at the top right of the app, or **Info → Report a problem** (from version 1.0.6). The app shows the log after hiding the data it recognizes (Windows user name, driver names, Steam IDs, public IP addresses and chat messages). Read it before sharing, because something may have been missed. The app saves it to a text file and opens the [report form](https://github.com/KarmaTV80/rf2-server-manager/issues/new?template=segnalazione.yml) on GitHub: describe what happened and attach the file. Reports are public and need a free GitHub account. The **Open log folder** button is in step 1. Setup.
+If something goes wrong, send the log from the `logs` folder. The **Open log folder** button is in step 1. Setup.
 
 ## Known limits
 

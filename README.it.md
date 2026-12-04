@@ -17,16 +17,20 @@ Al primo avvio l'app riconosce la lingua di Windows: italiano, inglese, spagnolo
 
 - Windows 10 o 11 a 64 bit. .NET è già incluso nell'exe.
 - Spazio su disco per il server e i contenuti.
-- Microsoft Edge WebView2 Runtime, solo per il browser nella scheda Workshop. Senza, puoi incollare l'ID del Workshop a mano.
+- Microsoft Edge WebView2 Runtime, solo per il browser nella scheda Workshop. Senza, puoi incollare l'ID del Workshop a mano. Il setup lo installa da solo se manca.
 
 Il server dedicato e SteamCMD non sono inclusi: l'app può scaricarli da Valve e Steam con la configurazione guidata.
 
 ## Primo avvio
 
-1. Avvia `RF2ServerManager.exe`. Non serve installarlo.
+1. Scarica `RF2ServerManager-Setup-<versione>.exe` e segui il setup: installa il programma per il tuo utente, senza permessi di amministratore, con icona e disinstallazione. Se preferisci non installare nulla, scarica `RF2ServerManager.exe` e avvialo: è lo stesso programma in un solo file. Se avevi già il file singolo, al primo avvio la copia installata sposta la vecchia nel Cestino; impostazioni, profili e calendario restano.
 2. Se Windows mostra "PC protetto da Windows", scegli **Ulteriori informazioni** e poi **Esegui comunque**. Compare perché l'exe non ha una firma digitale.
 3. Nella configurazione guidata scegli le cartelle di SteamCMD e del server, oppure lascia che l'app li scarichi.
 4. Avvia il server una volta: crea i suoi file di configurazione. Se Windows chiede il permesso per il firewall, scegli **Consenti**.
+
+## Salvataggio automatico e guida passo per passo
+
+Non ci sono pulsanti Salva nei passi: ogni modifica si salva da sola nell'app, e alla riapertura ritrovi tutto com'era. Il server riceve tutto quando premi **Avvia server**; chi vuole i file del server aggiornati subito usa **Scrivi ora nel server**, nella barra in fondo. La stessa barra dice cosa manca al passo e porta al precedente o al successivo. Nel menu a sinistra un bollino verde con ✓ segna i passi completi, uno arancione con ! quelli a cui manca qualcosa.
 
 ## Aggiornamenti
 
@@ -50,29 +54,9 @@ Sul router inoltra verso l'IP del PC:
 |---|---|---|
 | 54297 | TCP e UDP | Simulazione |
 | 64297 | TCP | Scaricamento dei file da parte dei client |
-| 64299 | UDP | Steam: senza questa il server non compare nell'elenco del gioco |
+| 64298 e 64299 | UDP | Steam: senza queste il server non compare nell'elenco del gioco |
 
-La UDP 64298 non serve: il server non la apre mai (misurato sul server vero).
-
-**Non aprire mai le porte 5397 e 5398**: controllano il server e il gioco. Imposta sempre una password d'ingresso e una password admin diverse tra loro. Il pulsante **Controlla rete e porte** nel passo 10. Server ti aiuta nelle verifiche: parte dal tuo PC, quindi solo una prova da un'altra connessione conferma che le porte sono aperte.
-
-### CGNAT, doppio router e VPN
-
-Se il tuo provider usa il CGNAT (un IP pubblico condiviso tra più clienti), aprire le porte sul router non serve: gli amici non raggiungono il server. Dalla versione 1.0.7 **Controlla rete e porte** ti avvisa quando trova un indirizzo CGNAT sulla strada verso internet. Puoi anche confrontare l'IP WAN mostrato nella pagina del router con l'IP pubblico mostrato dall'app: se sono diversi, sei dietro CGNAT o dietro un secondo router. In quel caso chiedi al provider un IP pubblico, oppure apri le porte su tutti e due i router. Le VPN (Hamachi, ZeroTier e simili) non sono gestite dall'app.
-
-## Server sullo stesso PC del gioco
-
-Un PC separato è la soluzione ideale, ma molti ne hanno uno solo, e l'app è fatta anche per questo caso:
-
-- Il server dedicato è un programma separato: l'app lo installa con SteamCMD in una cartella sua. Anche il gioco contiene un server dedicato, ma dalla versione 1.0.11 l'app rifiuta la cartella del gioco, così non può modificarlo.
-- Gioco e server usano tutti e due la porta 5397 per la loro interfaccia web: prima di ogni avvio, se il server è ancora sulla 5397, l'app lo sposta sulla 5398, così non usano la stessa porta.
-- Avviare il server mentre il gioco carica rallenta tutti e due: con **Avvia prima il gioco** l'app aspetta che il gioco sia al menu, poi avvia il server da sola.
-- Per eventi grandi un PC separato resta meglio: il server non toglie risorse al gioco.
-
-## Pacchetti e DLC a pagamento
-
-- Gli amici scaricano auto, piste ed eventi solo dalla cartella `Packages` del server: ogni `.rfcmp` e `.rfmod` deve essere lì, altrimenti entrando ricevono un errore. La Libreria segna cosa manca (*Manca il pacchetto*) e può copiarlo dal gioco, e gli eventi creati con l'app mettono lì il loro `.rfmod` da soli.
-- I DLC ufficiali a pagamento si aprono sul server solo con `ServerUnlock.bin`, che il gioco crea nella sua cartella `UserData` per i contenuti che possiedi. L'app lo copia nella cartella `UserData` del server prima di installare i contenuti e prima di ogni avvio. Se il server è su un altro PC, copia tu quel file, e di nuovo dopo aver comprato nuovi DLC.
+**Non aprire mai le porte 5397 e 5398**: controllano il server e il gioco. Imposta sempre una password d'ingresso e una password admin diverse tra loro. Il pulsante **Controlla rete e porte** nel passo 10. Server ti aiuta nelle verifiche.
 
 ## Anticheat
 
@@ -83,9 +67,7 @@ Nel passo 9. Chat e ping l'app può segnalare i piloti con giri o velocità impo
 - Impostazioni e registro: `%AppData%\RF2ServerManager`
 - Password: solo nei file di configurazione del server, che le conserva in chiaro. Non finiscono nei profili.
 
-## Segnalare un problema
-
-Usa **Segnala** in alto a destra nell'app, oppure **Info → Segnala un problema** (dalla versione 1.0.6). L'app mostra il registro dopo aver nascosto i dati che riconosce (nome utente di Windows, nomi dei piloti, Steam ID, indirizzi IP pubblici e messaggi della chat). Rileggilo prima di condividerlo, perché qualcosa può essere sfuggito. L'app lo salva in un file di testo e apre su GitHub il [modulo delle segnalazioni](https://github.com/KarmaTV80/rf2-server-manager/issues/new?template=segnalazione.yml): descrivi cosa è successo e allega il file. Le segnalazioni sono pubbliche e serve un account GitHub gratuito. Il pulsante **Apri cartella registro** è nel passo 1. Prepara.
+Se qualcosa non va, invia il registro dalla cartella `logs`. Il pulsante **Apri cartella registro** è nel passo 1. Prepara.
 
 ## Limiti noti
 

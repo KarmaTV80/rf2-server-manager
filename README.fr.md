@@ -17,16 +17,20 @@ Au premier démarrage, l'appli reconnaît la langue de Windows : italien, anglai
 
 - Windows 10 ou 11 en 64 bits. .NET est déjà inclus dans l'exe.
 - De l'espace disque pour le serveur et les contenus.
-- Microsoft Edge WebView2 Runtime, seulement pour le navigateur de l'onglet Workshop. Sans lui, tu peux coller l'ID du Workshop à la main.
+- Microsoft Edge WebView2 Runtime, seulement pour le navigateur de l'onglet Workshop. Sans lui, tu peux coller l'ID du Workshop à la main. L'installateur l'installe tout seul s'il manque.
 
 Le serveur dédié et SteamCMD ne sont pas inclus : l'appli peut les télécharger depuis Valve et Steam avec la configuration guidée.
 
 ## Premier démarrage
 
-1. Lance `RF2ServerManager.exe`. Pas besoin de l'installer.
+1. Télécharge `RF2ServerManager-Setup-<version>.exe` et suis l'installateur : il installe le programme pour ton utilisateur, sans droits d'administrateur, avec icône et désinstallation. Si tu préfères ne rien installer, télécharge `RF2ServerManager.exe` et lance-le : c'est le même programme en un seul fichier. Si tu avais déjà le fichier seul, à son premier démarrage la copie installée déplace l'ancienne dans la Corbeille ; réglages, profils et calendrier restent.
 2. Si Windows affiche « Windows a protégé votre ordinateur », choisis **Informations complémentaires** puis **Exécuter quand même**. Ce message apparaît parce que l'exe n'a pas de signature numérique.
 3. Dans la configuration guidée, choisis les dossiers de SteamCMD et du serveur, ou laisse l'appli les télécharger.
 4. Démarre le serveur une fois : il crée ses fichiers de configuration. Si Windows demande l'autorisation pour le pare-feu, choisis **Autoriser**.
+
+## Enregistrement automatique et guide pas à pas
+
+Il n'y a pas de boutons Enregistrer dans les étapes : chaque modification s'enregistre toute seule dans l'app, et à la réouverture tu retrouves tout comme avant. Le serveur reçoit tout quand tu appuies sur **Démarrer le serveur** ; pour avoir les fichiers du serveur à jour tout de suite, utilise **Écrire maintenant sur le serveur**, dans la barre du bas. La même barre dit ce qui manque à l'étape et mène à la précédente ou à la suivante. Dans le menu de gauche une pastille verte avec ✓ marque les étapes complètes, une orange avec ! celles où il manque quelque chose.
 
 ## Mises à jour
 
@@ -50,29 +54,9 @@ Sur le routeur, redirige vers l'IP du PC :
 |---|---|---|
 | 54297 | TCP et UDP | Simulation |
 | 64297 | TCP | Téléchargement des fichiers par les clients |
-| 64299 | UDP | Steam : sans lui le serveur n'apparaît pas dans la liste du jeu |
+| 64298 et 64299 | UDP | Steam : sans eux le serveur n'apparaît pas dans la liste du jeu |
 
-L'UDP 64298 n'est pas nécessaire : le serveur ne l'ouvre jamais (mesuré sur le vrai serveur).
-
-**N'ouvre jamais les ports 5397 et 5398** : ils contrôlent le serveur et le jeu. Mets toujours un mot de passe d'accès et un mot de passe admin différents l'un de l'autre. Le bouton **Vérifier le réseau et les ports** à l'étape 10. Serveur t'aide à vérifier : il part de ton PC, donc seul un test depuis une autre connexion confirme que les ports sont ouverts.
-
-### CGNAT, double routeur et VPN
-
-Si ton fournisseur utilise le CGNAT (une IP publique partagée entre plusieurs clients), ouvrir les ports sur le routeur ne sert à rien : les amis n'atteignent pas le serveur. À partir de la version 1.0.7, **Vérifier le réseau et les ports** te prévient quand il trouve une adresse CGNAT sur le chemin vers Internet. Tu peux aussi comparer l'IP WAN affichée sur la page du routeur avec l'IP publique affichée par l'app : si elles sont différentes, tu es derrière un CGNAT ou un second routeur. Dans ce cas, demande une IP publique à ton fournisseur, ou ouvre les ports sur les deux routeurs. Les VPN (Hamachi, ZeroTier et similaires) ne sont pas gérés par l'app.
-
-## Serveur sur le même PC que le jeu
-
-Un PC séparé est l'idéal, mais beaucoup n'en ont qu'un, et l'app est aussi faite pour ce cas :
-
-- Le serveur dédié est un programme séparé : l'app l'installe avec SteamCMD dans son propre dossier. Le jeu contient aussi un serveur dédié, mais à partir de la version 1.0.11 l'app refuse le dossier du jeu, pour ne pas pouvoir le modifier.
-- Le jeu et le serveur utilisent tous les deux le port 5397 pour leur interface web : avant chaque démarrage, si le serveur est encore sur le 5397, l'app le déplace sur le 5398, pour qu'ils n'utilisent pas le même port.
-- Démarrer le serveur pendant que le jeu charge ralentit les deux : avec **Démarrer d'abord le jeu**, l'app attend que le jeu soit au menu, puis démarre le serveur toute seule.
-- Pour les grands événements, un PC séparé reste préférable : le serveur ne prend pas de ressources au jeu.
-
-## Paquets et DLC payants
-
-- Les amis téléchargent voitures, circuits et événements uniquement depuis le dossier `Packages` du serveur : chaque `.rfcmp` et `.rfmod` doit s'y trouver, sinon ils reçoivent une erreur en rejoignant. La Bibliothèque signale ce qui manque (*Paquet manquant*) et peut le copier depuis le jeu, et les événements créés avec l'app y placent leur `.rfmod` tout seuls.
-- Les DLC officiels payants ne s'ouvrent sur le serveur qu'avec `ServerUnlock.bin`, que le jeu crée dans son dossier `UserData` pour le contenu que tu possèdes. L'app le copie dans le dossier `UserData` du serveur avant d'installer du contenu et avant chaque démarrage. Si le serveur est sur un autre PC, copie ce fichier toi-même, et de nouveau après avoir acheté de nouveaux DLC.
+**N'ouvre jamais les ports 5397 et 5398** : ils contrôlent le serveur et le jeu. Mets toujours un mot de passe d'accès et un mot de passe admin différents l'un de l'autre. Le bouton **Vérifier le réseau et les ports** à l'étape 10. Serveur t'aide à vérifier.
 
 ## Anti-triche
 
@@ -83,9 +67,7 @@ Un PC séparé est l'idéal, mais beaucoup n'en ont qu'un, et l'app est aussi fa
 - Réglages et journal : `%AppData%\RF2ServerManager`
 - Mots de passe : seulement dans les fichiers de configuration du serveur, qui les garde en clair. Ils ne vont pas dans les profils.
 
-## Signaler un problème
-
-Utilise **Signaler** en haut à droite de l'app, ou **Info → Signaler un problème** (à partir de la version 1.0.6). L'app affiche le journal après avoir masqué les données qu'elle reconnaît (nom d'utilisateur Windows, noms des pilotes, Steam ID, adresses IP publiques et messages du chat). Relis-le avant de le partager, car quelque chose a pu lui échapper. L'app l'enregistre dans un fichier texte et ouvre sur GitHub le [formulaire de signalement](https://github.com/KarmaTV80/rf2-server-manager/issues/new?template=segnalazione.yml) : décris ce qui s'est passé et joins le fichier. Les signalements sont publics et demandent un compte GitHub gratuit. Le bouton **Ouvrir le dossier des journaux** est à l'étape 1. Préparer.
+En cas de problème, envoie le journal du dossier `logs`. Le bouton **Ouvrir le dossier des journaux** est à l'étape 1. Préparer.
 
 ## Limites connues
 

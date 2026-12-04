@@ -17,16 +17,20 @@ Na primeira execução o app reconhece o idioma do Windows: italiano, inglês, e
 
 - Windows 10 ou 11 de 64 bits. O .NET já está incluído no exe.
 - Espaço em disco para o servidor e os conteúdos.
-- Microsoft Edge WebView2 Runtime, só para o navegador da aba Workshop. Sem ele, você pode colar o ID do Workshop à mão.
+- Microsoft Edge WebView2 Runtime, só para o navegador da aba Workshop. Sem ele, você pode colar o ID do Workshop à mão. O instalador o instala sozinho se faltar.
 
 O servidor dedicado e o SteamCMD não estão incluídos: o app pode baixá-los da Valve e da Steam com a configuração guiada.
 
 ## Primeira execução
 
-1. Abra `RF2ServerManager.exe`. Não é preciso instalar.
+1. Baixe `RF2ServerManager-Setup-<versão>.exe` e siga o instalador: ele instala o programa para o seu usuário, sem permissões de administrador, com ícone e desinstalação. Se preferir não instalar nada, baixe `RF2ServerManager.exe` e abra: é o mesmo programa em um só arquivo. Se você já tinha o arquivo avulso, na primeira abertura a cópia instalada move a antiga para a Lixeira; configurações, perfis e calendário ficam.
 2. Se o Windows mostrar "O Windows protegeu o computador", escolha **Mais informações** e depois **Executar assim mesmo**. Aparece porque o exe não tem assinatura digital.
 3. Na configuração guiada escolha as pastas do SteamCMD e do servidor, ou deixe o app baixá-los.
 4. Inicie o servidor uma vez: ele cria os arquivos de configuração. Se o Windows pedir permissão para o firewall, escolha **Permitir**.
+
+## Salvamento automático e guia passo a passo
+
+Não há botões Salvar nos passos: cada alteração é salva sozinha no app, e ao reabrir você encontra tudo como estava. O servidor recebe tudo quando você pressiona **Iniciar servidor**; quem quiser os arquivos do servidor atualizados na hora usa **Escrever agora no servidor**, na barra inferior. A mesma barra diz o que falta no passo e leva ao anterior ou ao próximo. No menu à esquerda um selo verde com ✓ marca os passos completos, um laranja com ! os que têm algo faltando.
 
 ## Atualizações
 
@@ -50,29 +54,9 @@ No roteador, redirecione para o IP do PC:
 |---|---|---|
 | 54297 | TCP e UDP | Simulação |
 | 64297 | TCP | Download dos arquivos pelos clientes |
-| 64299 | UDP | Steam: sem ela o servidor não aparece na lista do jogo |
+| 64298 e 64299 | UDP | Steam: sem elas o servidor não aparece na lista do jogo |
 
-A UDP 64298 não é necessária: o servidor nunca a abre (medido no servidor real).
-
-**Nunca abra as portas 5397 e 5398**: elas controlam o servidor e o jogo. Defina sempre uma senha de entrada e uma senha de admin diferentes entre si. O botão **Verificar rede e portas** no passo 10. Servidor ajuda você a verificar: ele roda no seu PC, então só um teste a partir de outra conexão confirma que as portas estão abertas.
-
-### CGNAT, roteador duplo e VPN
-
-Se o seu provedor usa CGNAT (um IP público compartilhado entre vários clientes), abrir portas no roteador não adianta: os amigos não chegam ao servidor. A partir da versão 1.0.7, **Verificar rede e portas** avisa quando encontra um endereço CGNAT no caminho até a internet. Você também pode comparar o IP WAN mostrado na página do roteador com o IP público mostrado pelo app: se forem diferentes, você está atrás de CGNAT ou de um segundo roteador. Nesse caso peça ao provedor um IP público, ou abra as portas nos dois roteadores. VPNs (Hamachi, ZeroTier e similares) não são tratadas pelo app.
-
-## Servidor no mesmo PC do jogo
-
-Um PC separado é o ideal, mas muita gente tem só um, e o app foi feito também para esse caso:
-
-- O servidor dedicado é um programa separado: o app o instala com o SteamCMD em uma pasta própria. O jogo também contém um servidor dedicado, mas a partir da versão 1.0.11 o app recusa a pasta do jogo, assim não pode modificá-lo.
-- Jogo e servidor usam os dois a porta 5397 para a interface web: antes de cada início, se o servidor ainda estiver na 5397, o app o passa para a 5398, assim não usam a mesma porta.
-- Iniciar o servidor enquanto o jogo carrega deixa os dois lentos: com **Iniciar primeiro o jogo** o app espera o jogo chegar ao menu e depois inicia o servidor sozinho.
-- Para eventos grandes um PC separado continua sendo melhor: o servidor não tira recursos do jogo.
-
-## Pacotes e DLC pagos
-
-- Os amigos baixam carros, pistas e eventos só da pasta `Packages` do servidor: cada `.rfcmp` e `.rfmod` precisa estar lá, senão recebem um erro ao entrar. A Biblioteca marca o que falta (*Falta o pacote*) e pode copiar do jogo, e os eventos criados com o app colocam lá o seu `.rfmod` sozinhos.
-- Os DLC oficiais pagos só abrem no servidor com o `ServerUnlock.bin`, que o jogo cria na pasta `UserData` dele para o conteúdo que você tem. O app o copia para a pasta `UserData` do servidor antes de instalar conteúdo e antes de cada início. Se o servidor estiver em outro PC, copie esse arquivo você mesmo, e de novo depois de comprar novos DLC.
+**Nunca abra as portas 5397 e 5398**: elas controlam o servidor e o jogo. Defina sempre uma senha de entrada e uma senha de admin diferentes entre si. O botão **Verificar rede e portas** no passo 10. Servidor ajuda você a verificar.
 
 ## Antitrapaça
 
@@ -83,9 +67,7 @@ No passo 9. Chat e ping o app pode sinalizar pilotos com voltas ou velocidades i
 - Configurações e registro: `%AppData%\RF2ServerManager`
 - Senhas: só nos arquivos de configuração do servidor, que as guarda em texto simples. Não vão para os perfis.
 
-## Relatar um problema
-
-Use **Relatar** no canto superior direito do app, ou **Info → Relatar um problema** (a partir da versão 1.0.6). O app mostra o registro depois de ocultar os dados que reconhece (nome de usuário do Windows, nomes dos pilotos, Steam ID, endereços IP públicos e mensagens do chat). Leia antes de compartilhar, porque algo pode ter escapado. O app salva-o em um arquivo de texto e abre no GitHub o [formulário de relatos](https://github.com/KarmaTV80/rf2-server-manager/issues/new?template=segnalazione.yml): descreva o que aconteceu e anexe o arquivo. Os relatos são públicos e é preciso uma conta gratuita do GitHub. O botão **Abrir pasta de registros** está no passo 1. Preparar.
+Se algo der errado, envie o registro da pasta `logs`. O botão **Abrir pasta de registros** está no passo 1. Preparar.
 
 ## Limites conhecidos
 
