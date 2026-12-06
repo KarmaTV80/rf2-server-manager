@@ -46,6 +46,8 @@ Pas besoin de les retélécharger ni de les copier à la main. L'appli trouve to
 
 Dans **Bibliothèque**, chaque contenu affiche son état : *Prêt*, *À installer* ou *Paquet manquant*, quand les amis ne peuvent pas le télécharger. Le bouton de la ligne fait ce qu'il faut : il installe, copie le paquet depuis le jeu ou ouvre le Workshop sur la recherche de ce contenu. Les voitures et circuits de l'événement se choisissent à l'étape 4. Événement et courses, avec **Créer un nouvel événement**.
 
+Depuis la version 1.1.2, chaque ligne indique aussi la version, l'espace occupé et les événements qui utilisent ce contenu. Si une mise à jour sort dans le Workshop, ou si le jeu en a une version plus récente, le contenu passe à *À mettre à jour* et le bouton **Actualiser** la télécharge et l'installe. Un contenu gratuit installé sans paquet se répare avec **Recréer le paquet** : l'app le reconstruit à l'identique à partir des fichiers installés ; les contenus payants restent *Payant*, car chaque pilote doit les avoir achetés. **Retirer** enlève les contenus cochés et prévient si un événement les utilise ; **Libérer de l'espace** liste les copies des téléchargements, les paquets de versions dépassées et les doublons, et les déplace dans la Corbeille.
+
 Les contenus installés dans le jeu sans paquet `.rfcmp` (par exemple achetés sur un site) apparaissent en bas des listes : c'est leur installation qui est copiée sur le serveur, et seuls les pilotes qui les ont déjà, dans la même version, pourront rejoindre.
 
 Les DLC officiels achetés fonctionnent sur le serveur : l'appli copie toute seule le fichier de déverrouillage que le jeu prépare (`ServerUnlock.bin`). Les mises à jour des contenus s'appliquent elles aussi toutes seules.

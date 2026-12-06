@@ -46,6 +46,8 @@ You don't need to download it again or copy it by hand. The app finds the game f
 
 In **Library** each item shows its state: *Ready*, *To install* or *Package missing*, when friends cannot download it. The button on the row does the right thing: it installs, copies the package from the game, or opens the Workshop searching for that item. The event's cars and tracks are chosen in step 4. Event and races, with **Create a new event**.
 
+From version 1.1.2 each row also shows the version, the space used and the events that use that item. When an update comes out in the Workshop, or the game has a newer version, the item becomes *To update* and the **Update** button downloads and installs it. A free item installed without its package is fixed with **Rebuild the package**: the app rebuilds an identical one from the installed files; paid items stay *Paid*, because every driver must have bought them. **Remove** takes away the ticked items and warns you if an event uses them; **Free up space** lists download copies, packages of superseded versions and duplicates, and moves them to the Recycle Bin.
+
 Content installed in the game without an `.rfcmp` package (for example bought from a website) appears at the bottom of the lists: its installation is copied to the server, and only drivers who already have it, in the same version, can join.
 
 Official DLC you bought works on the server: the app copies by itself the unlock file the game prepares (`ServerUnlock.bin`). Content updates are applied by themselves too.

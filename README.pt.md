@@ -46,6 +46,8 @@ Não é preciso baixá-los de novo nem copiá-los à mão. O app encontra sozinh
 
 Na **Biblioteca** cada conteúdo mostra seu estado: *Pronto*, *A instalar* ou *Falta o pacote*, quando os amigos não podem baixá-lo. O botão da linha faz a coisa certa: instala, copia o pacote do jogo ou abre o Workshop na busca daquele conteúdo. Os carros e as pistas do evento são escolhidos no passo 4. Evento e corridas, com **Criar um novo evento**.
 
+A partir da versão 1.1.2 cada linha mostra também a versão, o espaço ocupado e os eventos que usam aquele conteúdo. Se sair uma atualização no Workshop, ou se o jogo tiver uma versão mais recente, o conteúdo passa a *Para atualizar* e o botão **Atualizar** baixa e instala. Um conteúdo gratuito instalado sem pacote se resolve com **Recriar o pacote**: o app o reconstrói idêntico a partir dos arquivos instalados; os pagos ficam como *Pago*, porque cada piloto precisa tê-los comprado. **Remover** tira os conteúdos marcados e avisa se um evento os usa; **Liberar espaço** lista cópias dos downloads, pacotes de versões superadas e duplicados, e os move para a Lixeira.
+
 Os conteúdos instalados no jogo sem pacote `.rfcmp` (por exemplo comprados num site) aparecem no fim das listas: deles é copiada para o servidor a instalação, e só poderão entrar os pilotos que já os têm, na mesma versão.
 
 Os DLCs oficiais comprados funcionam no servidor: o app copia sozinho o arquivo de desbloqueio que o jogo prepara (`ServerUnlock.bin`). As atualizações dos conteúdos também são aplicadas sozinhas.

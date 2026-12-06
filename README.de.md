@@ -46,6 +46,8 @@ Du musst sie weder neu herunterladen noch von Hand kopieren. Die App findet den 
 
 In der **Bibliothek** zeigt jeder Inhalt seinen Zustand: *Bereit*, *Zu installieren* oder *Paket fehlt*, wenn Freunde ihn nicht herunterladen können. Der Button in der Zeile tut das Richtige: Er installiert, kopiert das Paket aus dem Spiel oder öffnet den Workshop mit der Suche nach diesem Inhalt. Autos und Strecken des Events wählst du in Schritt 4. Event und Rennen mit **Neues Event erstellen**.
 
+Ab Version 1.1.2 zeigt jede Zeile auch die Version, den belegten Speicher und die Events, die den Inhalt verwenden. Erscheint im Workshop ein Update oder hat das Spiel eine neuere Version, wechselt der Inhalt zu *Zu aktualisieren*, und der Button **Aktualisieren** lädt es herunter und installiert es. Ein kostenloser Inhalt, der ohne Paket installiert ist, wird mit **Paket neu erstellen** repariert: Die App baut aus den installierten Dateien ein identisches Paket; kostenpflichtige Inhalte bleiben *Kostenpflichtig*, weil jeder Fahrer sie gekauft haben muss. **Entfernen** nimmt die angekreuzten Inhalte weg und warnt, wenn ein Event sie verwendet; **Speicher freigeben** listet Kopien der Downloads, Pakete überholter Versionen und Duplikate auf und verschiebt sie in den Papierkorb.
+
 Inhalte, die im Spiel ohne `.rfcmp`-Paket installiert sind (zum Beispiel auf einer Website gekauft), stehen am Ende der Listen: Von ihnen wird die Installation auf den Server kopiert, und beitreten können nur Fahrer, die sie schon haben, in derselben Version.
 
 Gekaufte offizielle DLCs funktionieren auf dem Server: Die App kopiert selbst die Freischaltdatei, die das Spiel vorbereitet (`ServerUnlock.bin`). Updates der Inhalte werden ebenfalls selbst angewendet.
