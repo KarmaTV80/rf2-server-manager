@@ -64,6 +64,8 @@ La UDP 64298 no hace falta: el servidor nunca la abre (medido en el servidor rea
 
 **No abras nunca los puertos 5397 y 5398**: controlan el servidor y el juego. Pon siempre una contraseña de acceso y una contraseña de administrador distintas entre sí. El botón **Comprobar red y puertos** del paso 2. Red y puertos te ayuda a comprobarlo: se ejecuta desde tu PC, así que solo una prueba desde otra conexión confirma que los puertos están abiertos.
 
+**Coche que no es del evento.** Si un piloto entra con un coche que el evento no contiene (pasa con los paquetes de decoraciones de campeonato, cuando la clase del coche es la misma), el servidor le deja rodar en prácticas y clasificación y lo excluye al empezar la carrera. Desde la versión 1.1.1 la app lo detecta: avisa al piloto en el chat y lo señala en En directo, para que pueda salir, elegir un coche del evento y volver a tiempo.
+
 ### CGNAT, doble router y VPN
 
 Si tu proveedor usa CGNAT (una IP pública compartida entre varios clientes), abrir puertos en el router no sirve: los amigos no llegan al servidor. Desde la versión 1.0.7 **Comprobar red y puertos** te avisa cuando encuentra una dirección CGNAT en el camino hacia internet. También puedes comparar la IP WAN que muestra la página del router con la IP pública que muestra la app: si son distintas, estás detrás de CGNAT o de un segundo router. En ese caso pide a tu proveedor una IP pública, o abre los puertos en los dos routers. Las VPN (Hamachi, ZeroTier y similares) no las gestiona la app.

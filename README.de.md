@@ -64,6 +64,8 @@ UDP 64298 ist nicht nötig: Der Server öffnet ihn nie (am echten Server gemesse
 
 **Öffne niemals die Ports 5397 und 5398**: Sie steuern den Server und das Spiel. Setze immer ein Beitrittspasswort und ein Admin-Passwort, die sich unterscheiden. Der Button **Netzwerk und Ports prüfen** in Schritt 2. Netzwerk und Ports hilft dir bei der Prüfung: Sie läuft auf deinem PC, erst ein Test über eine andere Verbindung bestätigt also, dass die Ports offen sind.
 
+**Auto außerhalb des Events.** Wenn ein Fahrer mit einem Auto beitritt, das das Event nicht enthält (das passiert mit Liga-Lackierungspaketen, wenn die Fahrzeugklasse dieselbe ist), lässt ihn der Server Training und Qualifying fahren und schließt ihn beim Rennstart aus. Ab Version 1.1.1 bemerkt die App das: Sie warnt den Fahrer im Chat und zeigt ihn unter Live an, damit er den Server verlassen, ein Auto des Events wählen und rechtzeitig zurückkommen kann.
+
 ### CGNAT, doppelter Router und VPN
 
 Wenn dein Anbieter CGNAT nutzt (eine öffentliche IP für mehrere Kunden), bringt Portfreigabe am Router nichts: Freunde erreichen den Server nicht. Ab Version 1.0.7 meldet **Netzwerk und Ports prüfen**, wenn es auf dem Weg ins Internet eine CGNAT-Adresse findet. Du kannst auch die WAN-IP auf der Seite deines Routers mit der öffentlichen IP in der App vergleichen: Sind sie verschieden, bist du hinter CGNAT oder hinter einem zweiten Router. Frag dann deinen Anbieter nach einer öffentlichen IP oder gib die Ports auf beiden Routern frei. VPN-Lösungen (Hamachi, ZeroTier und ähnliche) werden von der App nicht unterstützt.

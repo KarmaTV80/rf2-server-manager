@@ -64,6 +64,8 @@ L'UDP 64298 n'est pas nécessaire : le serveur ne l'ouvre jamais (mesuré sur le
 
 **N'ouvre jamais les ports 5397 et 5398** : ils contrôlent le serveur et le jeu. Mets toujours un mot de passe d'accès et un mot de passe admin différents l'un de l'autre. Le bouton **Vérifier le réseau et les ports** à l'étape 2. Réseau et ports t'aide à vérifier : il part de ton PC, donc seul un test depuis une autre connexion confirme que les ports sont ouverts.
 
+**Voiture hors événement.** Si un pilote entre avec une voiture que l'événement ne contient pas (cela arrive avec les packs de livrées de championnat, quand la catégorie de la voiture est la même), le serveur le laisse rouler en essais et en qualifications et l'exclut au départ de la course. Depuis la version 1.1.1 l'app s'en aperçoit : elle prévient le pilote dans le chat et le signale dans En direct, pour qu'il puisse sortir, choisir une voiture de l'événement et revenir à temps.
+
 ### CGNAT, double routeur et VPN
 
 Si ton fournisseur utilise le CGNAT (une IP publique partagée entre plusieurs clients), ouvrir les ports sur le routeur ne sert à rien : les amis n'atteignent pas le serveur. À partir de la version 1.0.7, **Vérifier le réseau et les ports** te prévient quand il trouve une adresse CGNAT sur le chemin vers Internet. Tu peux aussi comparer l'IP WAN affichée sur la page du routeur avec l'IP publique affichée par l'app : si elles sont différentes, tu es derrière un CGNAT ou un second routeur. Dans ce cas, demande une IP publique à ton fournisseur, ou ouvre les ports sur les deux routeurs. Les VPN (Hamachi, ZeroTier et similaires) ne sont pas gérés par l'app.

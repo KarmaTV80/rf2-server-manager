@@ -64,6 +64,8 @@ A UDP 64298 não é necessária: o servidor nunca a abre (medido no servidor rea
 
 **Nunca abra as portas 5397 e 5398**: elas controlam o servidor e o jogo. Defina sempre uma senha de entrada e uma senha de admin diferentes entre si. O botão **Verificar rede e portas** no passo 2. Rede e portas ajuda você a verificar: ele roda no seu PC, então só um teste a partir de outra conexão confirma que as portas estão abertas.
 
+**Carro fora do evento.** Se um piloto entra com um carro que o evento não contém (acontece com pacotes de pinturas de campeonato, quando a classe do carro é a mesma), o servidor o deixa andar no treino e na classificação e o exclui no início da corrida. A partir da versão 1.1.1 o app percebe: avisa o piloto no chat e o sinaliza em Ao vivo, para que ele possa sair, escolher um carro do evento e voltar a tempo.
+
 ### CGNAT, roteador duplo e VPN
 
 Se o seu provedor usa CGNAT (um IP público compartilhado entre vários clientes), abrir portas no roteador não adianta: os amigos não chegam ao servidor. A partir da versão 1.0.7, **Verificar rede e portas** avisa quando encontra um endereço CGNAT no caminho até a internet. Você também pode comparar o IP WAN mostrado na página do roteador com o IP público mostrado pelo app: se forem diferentes, você está atrás de CGNAT ou de um segundo roteador. Nesse caso peça ao provedor um IP público, ou abra as portas nos dois roteadores. VPNs (Hamachi, ZeroTier e similares) não são tratadas pelo app.

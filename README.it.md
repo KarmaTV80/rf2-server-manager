@@ -64,6 +64,8 @@ La UDP 64298 non serve: il server non la apre mai (misurato sul server vero).
 
 **Non aprire mai le porte 5397 e 5398**: controllano il server e il gioco. Imposta sempre una password d'ingresso e una password admin diverse tra loro. Il pulsante **Controlla rete e porte** nel passo 2. Rete e porte ti aiuta nelle verifiche: parte dal tuo PC, quindi solo una prova da un'altra connessione conferma che le porte sono aperte.
 
+**Auto non dell'evento.** Se un pilota entra con un'auto che l'evento non contiene (capita con i pacchetti di livree di campionato, quando la classe dell'auto è la stessa), il server lo lascia girare in prove e qualifiche e lo esclude all'inizio della gara. Dalla versione 1.1.1 l'app se ne accorge: avvisa il pilota in chat e lo segnala nella Diretta, così può uscire, scegliere un'auto dell'evento e rientrare in tempo.
+
 ### CGNAT, doppio router e VPN
 
 Se il tuo provider usa il CGNAT (un IP pubblico condiviso tra più clienti), aprire le porte sul router non serve: gli amici non raggiungono il server. Dalla versione 1.0.7 **Controlla rete e porte** ti avvisa quando trova un indirizzo CGNAT sulla strada verso internet. Puoi anche confrontare l'IP WAN mostrato nella pagina del router con l'IP pubblico mostrato dall'app: se sono diversi, sei dietro CGNAT o dietro un secondo router. In quel caso chiedi al provider un IP pubblico, oppure apri le porte su tutti e due i router. Le VPN (Hamachi, ZeroTier e simili) non sono gestite dall'app.

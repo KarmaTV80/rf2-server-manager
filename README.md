@@ -64,6 +64,8 @@ UDP 64298 is not needed: the server never opens it (measured on the real server)
 
 **Never open ports 5397 and 5398**: they control the server and the game. Always set a join password and an admin password that differ from each other. The **Check network and ports** button in step 2. Network and ports helps you check: it runs from your PC, so only a test from another connection confirms the ports are open.
 
+**Car not in the event.** If a driver joins with a car the event doesn't contain (it happens with league livery packs, when the car class is the same), the server lets them run practice and qualifying and excludes them when the race starts. From version 1.1.1 the app notices: it warns the driver in chat and flags them in Live, so they can leave, pick one of the event's cars and rejoin in time.
+
 ### CGNAT, double router and VPN
 
 If your provider uses CGNAT (one public IP shared by several customers), forwarding ports on the router does nothing: friends can't reach the server. From version 1.0.7 **Check network and ports** tells you when it finds a CGNAT address on the way to the internet. You can also compare the WAN IP shown on your router's page with the public IP shown by the app: if they differ, you are behind CGNAT or behind a second router. Then ask your provider for a public IP, or forward the ports on both routers. VPN setups (Hamachi, ZeroTier and similar) are not handled by the app.
