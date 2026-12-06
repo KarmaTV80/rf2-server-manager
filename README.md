@@ -32,7 +32,9 @@ The dedicated server and SteamCMD are not included: the app can download them fr
 
 There are no Save buttons in the steps: every change is saved in the app by itself, and when you reopen it you find everything as it was. The server gets everything when you press **Start server**; if you want the server files updated right away, use **Write to the server now** in the bar at the bottom. The same bar tells you what a step is missing and takes you to the previous or next one. In the menu on the left a green badge with ✓ marks complete steps, an orange one with ! marks those that are missing something.
 
-There are nine steps, in three groups. **Only once**: 1. Your server and 2. Network and ports. **For each event**: 3. Cars and tracks, 4. Event and races, 5. Sessions and weather, 6. Rules (with the quick choices Simple and Realistic) and 7. Extras, optional. **On track**: 8. Summary and start says for each step whether it is fine or what is missing, and from there you start the server, save the event or schedule it in the calendar; 9. Live has the controls while the server is on. At the top of the menu, Profiles and calendar recalls the saved events.
+There are nine steps, in three groups. **Only once**: 1. Your server and 2. Network and ports. **For each event**: 3. Cars and tracks, 4. Event and races, 5. Sessions and weather, 6. Rules (with the quick choices Simple and Realistic) and 7. Extras, optional. **On track**: 8. Summary and start says for each step whether it is fine or what is missing, and from there you start the server, save the event or schedule it in the calendar; 9. Live has the controls while the server is on. At the top of the menu is **Home**, the page the app opens on: **New event** takes you through the steps, **Resume an event** loads a saved event and takes you to the summary, and the calendar is below.
+
+**Quick event**, also in Home, prepares an event ready to start: it randomly picks a car and a track among those installed and downloadable by your friends, the time, the weather and the lengths, with the Simple rules. You see it before it's created: you can ask for another one, keep the car or the track, or exclude a content from the suggestions. **Create and go to the summary** prepares it in about a minute, with the server stopped. Each quick event replaces the previous one, unless you saved it. Hovering over any button shows a short explanation.
 
 ## Updates
 
@@ -56,9 +58,29 @@ On the router, forward to the PC's IP:
 |---|---|---|
 | 54297 | TCP and UDP | Simulation |
 | 64297 | TCP | File downloads by clients |
-| 64298 and 64299 | UDP | Steam: without them the server doesn't appear in the game's list |
+| 64299 | UDP | Steam: without it the server doesn't appear in the game's list |
 
-**Never open ports 5397 and 5398**: they control the server and the game. Always set a join password and an admin password that differ from each other. The **Check network and ports** button in step 2. Network and ports helps you check.
+UDP 64298 is not needed: the server never opens it (measured on the real server).
+
+**Never open ports 5397 and 5398**: they control the server and the game. Always set a join password and an admin password that differ from each other. The **Check network and ports** button in step 2. Network and ports helps you check: it runs from your PC, so only a test from another connection confirms the ports are open.
+
+### CGNAT, double router and VPN
+
+If your provider uses CGNAT (one public IP shared by several customers), forwarding ports on the router does nothing: friends can't reach the server. From version 1.0.7 **Check network and ports** tells you when it finds a CGNAT address on the way to the internet. You can also compare the WAN IP shown on your router's page with the public IP shown by the app: if they differ, you are behind CGNAT or behind a second router. Then ask your provider for a public IP, or forward the ports on both routers. VPN setups (Hamachi, ZeroTier and similar) are not handled by the app.
+
+## Server on the same PC as the game
+
+A separate PC is the ideal setup, but many people have only one, and the app is designed for that case too:
+
+- The dedicated server is a separate program: the app installs it with SteamCMD in a folder of its own. The game also contains a dedicated server, but from version 1.0.11 the app refuses the game's folder, so it can't modify the game.
+- Game and server both use port 5397 for their web interface: before every start if the server is still on 5397 the app moves it to 5398, so they don't use the same port.
+- Starting the server while the game is loading slows both down: with **Start the game first** the app waits until the game is in the menu, then starts the server by itself.
+- For big events a separate PC is still better: the server doesn't take resources away from the game.
+
+## Packages and paid DLC
+
+- Friends download cars, tracks and events only from the server's `Packages` folder: every `.rfcmp` and `.rfmod` must be there, or they get an error when joining. The Library marks what is missing (*Package missing*) and can copy it from the game, and events created with the app put their `.rfmod` there by themselves.
+- Official paid DLC opens on the server only with `ServerUnlock.bin`, which the game creates in its `UserData` folder for the content you own. The app copies it into the server's `UserData` folder before installing content and before every start. If the server runs on another PC, copy that file by hand, and again after buying new DLC.
 
 ## Anti-cheat
 
@@ -69,7 +91,9 @@ In step 7. Extras the app can report drivers with impossible laps or speeds and 
 - Settings and log: `%AppData%\RF2ServerManager`
 - Passwords: only in the server's configuration files, which store them in plain text. They don't go into the profiles.
 
-If something goes wrong, send the log from the `logs` folder. The **Open log folder** button is in step 1. Your server.
+## Reporting a problem
+
+Use **Report** at the top right of the app, or **Info → Report a problem** (from version 1.0.6). The app shows the log after hiding the data it recognizes (Windows user name, driver names, Steam IDs, public IP addresses and chat messages). Read it before sharing, because something may have been missed. The app saves it to a text file and opens the [report form](https://github.com/KarmaTV80/rf2-server-manager/issues/new?template=segnalazione.yml) on GitHub: describe what happened and attach the file. Reports are public and need a free GitHub account. The **Open log folder** button is in step 1. Your server.
 
 ## Known limits
 

@@ -32,7 +32,9 @@ El servidor dedicado y SteamCMD no están incluidos: la app puede descargarlos d
 
 No hay botones Guardar en los pasos: cada cambio se guarda solo en la app, y al volver a abrirla lo encuentras todo como estaba. El servidor lo recibe todo cuando pulsas **Iniciar servidor**; quien quiera los archivos del servidor actualizados enseguida usa **Escribir ahora en el servidor**, en la barra inferior. La misma barra dice qué le falta al paso y lleva al anterior o al siguiente. En el menú de la izquierda un círculo verde con ✓ marca los pasos completos y uno naranja con ! los que tienen algo pendiente.
 
-Los pasos son nueve, en tres grupos. **Una sola vez**: 1. Tu servidor y 2. Red y puertos. **Para cada evento**: 3. Coches y circuitos, 4. Evento y carreras, 5. Sesiones y clima, 6. Reglas (con las opciones rápidas Sencillas y Realistas) y 7. Extras, opcional. **En pista**: 8. Resumen e inicio dice para cada paso si está bien o qué falta, y desde ahí inicias el servidor, guardas el evento o lo programas en el calendario; 9. En directo tiene los controles con el servidor encendido. Arriba del menú, Perfiles y calendario recupera los eventos guardados.
+Los pasos son nueve, en tres grupos. **Una sola vez**: 1. Tu servidor y 2. Red y puertos. **Para cada evento**: 3. Coches y circuitos, 4. Evento y carreras, 5. Sesiones y clima, 6. Reglas (con las opciones rápidas Sencillas y Realistas) y 7. Extras, opcional. **En pista**: 8. Resumen e inicio dice para cada paso si está bien o qué falta, y desde ahí inicias el servidor, guardas el evento o lo programas en el calendario; 9. En directo tiene los controles con el servidor encendido. Arriba del menú está **Inicio**, la página con la que se abre la app: **Nuevo evento** te lleva por los pasos, **Retomar un evento** carga un evento guardado y te lleva al resumen, y debajo está el calendario.
+
+**Evento rápido**, también en Inicio, prepara un evento listo para iniciar: elige al azar un coche y un circuito entre los instalados y descargables por tus amigos, la hora, el clima y las duraciones, con las reglas Sencillas. Lo ves antes de crearlo: puedes pedir otro, mantener el coche o el circuito, o excluir un contenido de las propuestas. **Crear e ir al resumen** lo prepara en un minuto aproximadamente, con el servidor apagado. Cada evento rápido sustituye al anterior, salvo que lo hayas guardado. Al pasar el ratón por cada botón aparece una breve explicación.
 
 ## Actualizaciones
 
@@ -56,9 +58,29 @@ En el router redirige hacia la IP del PC:
 |---|---|---|
 | 54297 | TCP y UDP | Simulación |
 | 64297 | TCP | Descarga de archivos por parte de los clientes |
-| 64298 y 64299 | UDP | Steam: sin ellos el servidor no aparece en la lista del juego |
+| 64299 | UDP | Steam: sin él el servidor no aparece en la lista del juego |
 
-**No abras nunca los puertos 5397 y 5398**: controlan el servidor y el juego. Pon siempre una contraseña de acceso y una contraseña de administrador distintas entre sí. El botón **Comprobar red y puertos** del paso 2. Red y puertos te ayuda a comprobarlo.
+La UDP 64298 no hace falta: el servidor nunca la abre (medido en el servidor real).
+
+**No abras nunca los puertos 5397 y 5398**: controlan el servidor y el juego. Pon siempre una contraseña de acceso y una contraseña de administrador distintas entre sí. El botón **Comprobar red y puertos** del paso 2. Red y puertos te ayuda a comprobarlo: se ejecuta desde tu PC, así que solo una prueba desde otra conexión confirma que los puertos están abiertos.
+
+### CGNAT, doble router y VPN
+
+Si tu proveedor usa CGNAT (una IP pública compartida entre varios clientes), abrir puertos en el router no sirve: los amigos no llegan al servidor. Desde la versión 1.0.7 **Comprobar red y puertos** te avisa cuando encuentra una dirección CGNAT en el camino hacia internet. También puedes comparar la IP WAN que muestra la página del router con la IP pública que muestra la app: si son distintas, estás detrás de CGNAT o de un segundo router. En ese caso pide a tu proveedor una IP pública, o abre los puertos en los dos routers. Las VPN (Hamachi, ZeroTier y similares) no las gestiona la app.
+
+## Servidor en el mismo PC que el juego
+
+Un PC aparte es lo ideal, pero mucha gente tiene uno solo, y la app está pensada también para ese caso:
+
+- El servidor dedicado es un programa aparte: la app lo instala con SteamCMD en su propia carpeta. El juego también contiene un servidor dedicado, pero desde la versión 1.0.11 la app rechaza la carpeta del juego, así no puede modificarlo.
+- Juego y servidor usan los dos el puerto 5397 para su interfaz web: antes de cada inicio, si el servidor sigue en el 5397, la app lo mueve al 5398, así no usan el mismo puerto.
+- Iniciar el servidor mientras el juego carga ralentiza a los dos: con **Iniciar primero el juego** la app espera a que el juego esté en el menú y luego inicia el servidor sola.
+- Para eventos grandes sigue siendo mejor un PC aparte: el servidor no quita recursos al juego.
+
+## Paquetes y DLC de pago
+
+- Los amigos descargan coches, circuitos y eventos solo de la carpeta `Packages` del servidor: cada `.rfcmp` y `.rfmod` tiene que estar ahí, o al entrar reciben un error. La Biblioteca marca lo que falta (*Falta el paquete*) y puede copiarlo del juego, y los eventos creados con la app dejan ahí su `.rfmod` solos.
+- Los DLC oficiales de pago solo se abren en el servidor con `ServerUnlock.bin`, que el juego crea en su carpeta `UserData` para el contenido que tienes. La app lo copia en la carpeta `UserData` del servidor antes de instalar contenido y antes de cada inicio. Si el servidor está en otro PC, copia tú ese archivo, y otra vez después de comprar DLC nuevos.
 
 ## Antitrampas
 
@@ -69,7 +91,9 @@ En el paso 7. Extras la app puede señalar a los pilotos con vueltas o velocidad
 - Ajustes y registro: `%AppData%\RF2ServerManager`
 - Contraseñas: solo en los archivos de configuración del servidor, que las guarda en texto plano. No van a los perfiles.
 
-Si algo falla, envía el registro de la carpeta `logs`. El botón **Abrir carpeta de registros** está en el paso 1. Tu servidor.
+## Informar de un problema
+
+Usa **Informar** arriba a la derecha en la app, o **Info → Informar de un problema** (desde la versión 1.0.6). La app muestra el registro tras ocultar los datos que reconoce (nombre de usuario de Windows, nombres de los pilotos, Steam ID, direcciones IP públicas y mensajes del chat). Léelo antes de compartirlo, porque puede haber quedado algo. La app lo guarda en un archivo de texto y abre en GitHub el [formulario de informes](https://github.com/KarmaTV80/rf2-server-manager/issues/new?template=segnalazione.yml): describe qué pasó y adjunta el archivo. Los informes son públicos y se necesita una cuenta gratuita de GitHub. El botón **Abrir carpeta de registros** está en el paso 1. Tu servidor.
 
 ## Límites conocidos
 

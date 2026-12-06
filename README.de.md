@@ -32,7 +32,9 @@ Der Dedicated Server und SteamCMD sind nicht enthalten: Die App kann sie mit der
 
 In den Schritten gibt es keine Speichern-Schaltflächen: Jede Änderung wird von selbst in der App gespeichert, und beim erneuten Öffnen findest du alles wie zuvor. Der Server erhält alles, wenn du **Server starten** drückst; wer die Serverdateien sofort aktualisiert haben möchte, nutzt **Jetzt auf den Server schreiben** in der Leiste unten. Dieselbe Leiste sagt, was dem Schritt fehlt, und führt zum vorherigen oder nächsten. Im Menü links markiert ein grüner Punkt mit ✓ die vollständigen Schritte, ein oranger mit ! die, denen etwas fehlt.
 
-Es gibt neun Schritte in drei Gruppen. **Nur einmal**: 1. Dein Server und 2. Netzwerk und Ports. **Für jedes Event**: 3. Autos und Strecken, 4. Event und Rennen, 5. Sessions und Wetter, 6. Regeln (mit der Schnellwahl Einfach und Realistisch) und 7. Extras, optional. **Auf der Strecke**: 8. Übersicht und Start zeigt für jeden Schritt, ob er in Ordnung ist oder was fehlt, und von dort startest du den Server, speicherst das Event oder planst es im Kalender; 9. Live enthält die Bedienelemente bei laufendem Server. Ganz oben im Menü lädt Profile und Kalender die gespeicherten Events.
+Es gibt neun Schritte in drei Gruppen. **Nur einmal**: 1. Dein Server und 2. Netzwerk und Ports. **Für jedes Event**: 3. Autos und Strecken, 4. Event und Rennen, 5. Sessions und Wetter, 6. Regeln (mit der Schnellwahl Einfach und Realistisch) und 7. Extras, optional. **Auf der Strecke**: 8. Übersicht und Start zeigt für jeden Schritt, ob er in Ordnung ist oder was fehlt, und von dort startest du den Server, speicherst das Event oder planst es im Kalender; 9. Live enthält die Bedienelemente bei laufendem Server. Ganz oben im Menü ist **Start**, die Seite, mit der sich die App öffnet: **Neues Event** führt dich durch die Schritte, **Event fortsetzen** lädt ein gespeichertes Event und bringt dich zur Übersicht, und darunter ist der Kalender.
+
+**Schnelles Event**, ebenfalls unter Start, bereitet ein startbereites Event vor: Es wählt zufällig ein Auto und eine Strecke unter den installierten und für Freunde herunterladbaren, die Uhrzeit, das Wetter und die Dauer, mit den Regeln Einfach. Du siehst es, bevor es erstellt wird: Du kannst ein anderes verlangen, das Auto oder die Strecke behalten oder einen Inhalt von den Vorschlägen ausschließen. **Erstellen und zur Übersicht** bereitet es in etwa einer Minute vor, bei gestopptem Server. Jedes schnelle Event ersetzt das vorige, außer du hast es gespeichert. Wenn du mit der Maus über eine Schaltfläche fährst, erscheint eine kurze Erklärung.
 
 ## Updates
 
@@ -56,9 +58,29 @@ Leite am Router auf die IP des PCs weiter:
 |---|---|---|
 | 54297 | TCP und UDP | Simulation |
 | 64297 | TCP | Herunterladen der Dateien durch die Clients |
-| 64298 und 64299 | UDP | Steam: Ohne sie erscheint der Server nicht in der Liste des Spiels |
+| 64299 | UDP | Steam: Ohne ihn erscheint der Server nicht in der Liste des Spiels |
 
-**Öffne niemals die Ports 5397 und 5398**: Sie steuern den Server und das Spiel. Setze immer ein Beitrittspasswort und ein Admin-Passwort, die sich unterscheiden. Der Button **Netzwerk und Ports prüfen** in Schritt 2. Netzwerk und Ports hilft dir bei der Prüfung.
+UDP 64298 ist nicht nötig: Der Server öffnet ihn nie (am echten Server gemessen).
+
+**Öffne niemals die Ports 5397 und 5398**: Sie steuern den Server und das Spiel. Setze immer ein Beitrittspasswort und ein Admin-Passwort, die sich unterscheiden. Der Button **Netzwerk und Ports prüfen** in Schritt 2. Netzwerk und Ports hilft dir bei der Prüfung: Sie läuft auf deinem PC, erst ein Test über eine andere Verbindung bestätigt also, dass die Ports offen sind.
+
+### CGNAT, doppelter Router und VPN
+
+Wenn dein Anbieter CGNAT nutzt (eine öffentliche IP für mehrere Kunden), bringt Portfreigabe am Router nichts: Freunde erreichen den Server nicht. Ab Version 1.0.7 meldet **Netzwerk und Ports prüfen**, wenn es auf dem Weg ins Internet eine CGNAT-Adresse findet. Du kannst auch die WAN-IP auf der Seite deines Routers mit der öffentlichen IP in der App vergleichen: Sind sie verschieden, bist du hinter CGNAT oder hinter einem zweiten Router. Frag dann deinen Anbieter nach einer öffentlichen IP oder gib die Ports auf beiden Routern frei. VPN-Lösungen (Hamachi, ZeroTier und ähnliche) werden von der App nicht unterstützt.
+
+## Server auf demselben PC wie das Spiel
+
+Ein eigener PC ist ideal, aber viele haben nur einen, und die App ist auch für diesen Fall gemacht:
+
+- Der dedizierte Server ist ein eigenes Programm: Die App installiert ihn mit SteamCMD in einem eigenen Ordner. Auch das Spiel enthält einen dedizierten Server, aber ab Version 1.0.11 lehnt die App den Ordner des Spiels ab, damit sie es nicht verändern kann.
+- Spiel und Server nutzen beide Port 5397 für ihre Weboberfläche: Ist der Server noch auf 5397, legt ihn die App vor jedem Start auf 5398, damit sie nicht denselben Port nutzen.
+- Den Server zu starten, während das Spiel lädt, bremst beide: Mit **Zuerst das Spiel starten** wartet die App, bis das Spiel im Menü ist, und startet dann den Server selbst.
+- Für große Events ist ein eigener PC trotzdem besser: Der Server nimmt dem Spiel keine Ressourcen weg.
+
+## Pakete und kostenpflichtige DLC
+
+- Freunde laden Autos, Strecken und Events nur aus dem Ordner `Packages` des Servers: Jede `.rfcmp` und `.rfmod` muss dort liegen, sonst bekommen sie beim Beitreten einen Fehler. Die Bibliothek markiert, was fehlt (*Paket fehlt*), und kann es aus dem Spiel kopieren; mit der App erstellte Events legen ihre `.rfmod` selbst dort ab.
+- Offizielle kostenpflichtige DLC öffnet der Server nur mit `ServerUnlock.bin`, die das Spiel in seinem Ordner `UserData` für deine Inhalte erstellt. Die App kopiert sie vor dem Installieren von Inhalten und vor jedem Start in den Ordner `UserData` des Servers. Läuft der Server auf einem anderen PC, kopiere die Datei selbst, und erneut nach dem Kauf neuer DLC.
 
 ## Anti-Cheat
 
@@ -69,7 +91,9 @@ In Schritt 7. Extras kann die App Fahrer mit unmöglichen Runden oder Geschwindi
 - Einstellungen und Protokoll: `%AppData%\RF2ServerManager`
 - Passwörter: nur in den Konfigurationsdateien des Servers, der sie im Klartext speichert. Sie landen nicht in den Profilen.
 
-Wenn etwas nicht klappt, schicke das Protokoll aus dem Ordner `logs`. Der Button **Protokollordner öffnen** ist in Schritt 1. Dein Server.
+## Ein Problem melden
+
+Nutze **Melden** oben rechts in der App oder **Info → Problem melden** (ab Version 1.0.6). Die App zeigt das Protokoll, nachdem sie die erkannten Daten ausgeblendet hat (Windows-Benutzername, Fahrernamen, Steam-IDs, öffentliche IP-Adressen und Chatnachrichten). Lies es vor dem Teilen, denn etwas kann übersehen worden sein. Die App speichert es als Textdatei und öffnet auf GitHub das [Meldeformular](https://github.com/KarmaTV80/rf2-server-manager/issues/new?template=segnalazione.yml): Beschreibe, was passiert ist, und hänge die Datei an. Meldungen sind öffentlich und brauchen ein kostenloses GitHub-Konto. Der Button **Protokollordner öffnen** ist in Schritt 1. Dein Server.
 
 ## Bekannte Grenzen
 
